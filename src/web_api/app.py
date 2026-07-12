@@ -1,8 +1,7 @@
 """FastAPI service exposing campaign-brief endpoints to the Next.js web layer.
 
-Routes Gemini calls through src.campaign_brief.service which uses the
-key cache (key rotation, tier descent, circuit breaker) -- the same
-chokepoint as every other Gemini call in the pipeline.
+Routes Gemini calls through src.campaign_brief.service, which uses the same
+src.gemini.client.GeminiClient every other Gemini call in the pipeline uses.
 
 Bind localhost only; the Next.js routes proxy to it.
 """
@@ -29,13 +28,7 @@ _gemini_client: Optional[GeminiClient] = None
 
 
 def _get_client() -> GeminiClient:
-    """Lazily build a process-scoped GeminiClient.
-
-    The client is a thin shim over src.api_keys.retry_with_fallback.
-    gemini_generate_content; key rotation + tier descent + circuit breaker
-    are owned by the key cache. The rate_limiter argument is accepted
-    for backward compatibility but unused.
-    """
+    """Lazily build a process-scoped GeminiClient."""
     global _gemini_client
     if _gemini_client is None:
         config = get_config()

@@ -63,16 +63,10 @@ def _get_shutdown_event() -> asyncio.Event:
 
 
 def _validate_config(config: Config) -> None:
-    """Validate required config fields are set. Exits on failure.
-
-    GEMINI_API_KEY and DATABASE_URL are no longer required: per
-    project_redesign_decisions.md D10/D12 the key cache owns
-    Gemini key supply, and src.db.connection re-exports the Supabase
-    pool (SUPABASE_DB_URL). Only SUPABASE_DB_URL is structurally
-    required for the pipeline to start.
-    """
+    """Validate required config fields are set. Exits on failure."""
     required = {
-        "SUPABASE_DB_URL": os.environ.get("SUPABASE_DB_URL", ""),
+        "GEMINI_API_KEY": config.gemini_api_key,
+        "DATABASE_URL": config.database_url,
     }
     missing = [name for name, value in required.items() if not value]
     if missing:
@@ -151,7 +145,7 @@ async def main() -> None:
     _validate_config(config)
     _log_startup_summary(config)
 
-    # Rate limiter (shared across Gemini API key pool)
+    # Rate limiter (shared across Gemini client)
     rate_limiter = RateLimiter(DEFAULT_LIMITS)
 
     # Core clients

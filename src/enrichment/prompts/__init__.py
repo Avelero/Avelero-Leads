@@ -3,7 +3,7 @@
 Re-exports the single-call combined research+structure prompt and the
 legacy two-step prompts kept around for the Gemini 2.5 fallback path.
 The single-call prompt is the default in the rewritten worker; the
-two-step prompts run only when the key cache downshifts the
+two-step prompts run only when the Gemini client downshifts the
 served model below the Gemini 3 family (per F16).
 """
 

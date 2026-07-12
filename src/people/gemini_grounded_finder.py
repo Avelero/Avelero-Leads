@@ -232,9 +232,9 @@ class GeminiFinderResult:
 class GeminiGroundedFinder:
     """Single grounded Gemini call per (Prospeo NO_MATCH) contact.
 
-    Backed by the existing GeminiClient pool, so it inherits the
-    private Tier-1 fallback when cached keys are exhausted. Logs
-    every call to ``gemini_finder_usage`` for dashboard accounting.
+    Backed by the existing GeminiClient, with the optional private
+    Tier-1 key as a last-resort fallback. Logs every call to
+    ``gemini_finder_usage`` for dashboard accounting.
     """
 
     def __init__(

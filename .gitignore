@@ -1,20 +1,45 @@
+# --- Secrets & environment ---
 .env
+.env.*
+web/.env.local
+*.key
+*.pem
+!*.example
+
+# Server/infra details & credentials — kept private, not for the public repo
+CLAUDE.md
+
+# --- Python ---
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
 venv/
-database/
-!src/api_keys/database/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Runtime state / scratch ---
+logs/
 reports/
 notes/
 tasks/
-tests/model_benchmark*.py
-logs/
-.claude/
-*.key
-*.pem
-.DS_Store
-.next/
-node_modules/
-CLAUDE.md
 .dashboard_blocks.json
+
+# --- Tooling ---
+.claude/
+.playwright-mcp/
+
+# --- OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?

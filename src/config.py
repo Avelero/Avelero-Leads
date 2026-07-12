@@ -47,11 +47,9 @@ class Config:
     prospeo_api_keys: list = field(default_factory=list)
     prospeo_enrich_mobile: bool = False
 
-    # Private Tier 1 Gemini API key -- LAST-RESORT backup. Used only when
-    # every cached key in the validated pool is exhausted at every
-    # tier; cached keys are retried on every cycle so the system
-    # returns to them as soon as quotas reset. Kept out of the regular
-    # pool to protect the user's personal quota.
+    # Optional secondary Gemini API key -- last-resort backup, used only
+    # when the primary key is rate-limited. Kept separate to protect the
+    # user's personal quota.
     private_gemini_api_key: str = ""
 
     # Email

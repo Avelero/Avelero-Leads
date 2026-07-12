@@ -47,16 +47,10 @@ export async function getDashboardStats() {
   const windowStart = new Date(
     Date.now() - 30 * 24 * 60 * 60 * 1000,
   ).toISOString();
-  const [validatedKeys, prospeoCalls, emailsReady, activeCampaigns] =
+  const [companies, prospeoCalls, emailsReady, activeCampaigns] =
     await Promise.all([
-      // Count cached Gemini keys currently usable by the pool.
-      // Same filter pick_metrics_cache uses at hand-out time so the
-      // dashboard reflects what the runtime actually sees.
-      c
-        .from("metrics_cache")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "valid")
-        .lt("consecutive_failures", 3),
+      // Total companies discovered + enriched across all campaigns.
+      c.from("companies").select("*", { count: "exact", head: true }),
       // Pull credits per row so we can derive both the call count
       // (=row count, includes free NO_MATCH calls) and the credit
       // total (=sum of credits, the actual budget figure).
@@ -73,7 +67,7 @@ export async function getDashboardStats() {
         .select("*", { count: "exact", head: true })
         .eq("status", "Active"),
     ]);
-  for (const r of [validatedKeys, emailsReady, activeCampaigns]) {
+  for (const r of [companies, emailsReady, activeCampaigns]) {
     if (r.error) throw new Error(r.error.message);
   }
   if (prospeoCalls.error) {
@@ -89,7 +83,7 @@ export async function getDashboardStats() {
     0,
   );
   return {
-    validatedKeys: validatedKeys.count ?? 0,
+    companies: companies.count ?? 0,
     prospeoCalls: callsCount,
     prospeoCredits: creditsUsed,
     prospeoTotal: getProspeoMonthlyQuota(),

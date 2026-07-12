@@ -45,8 +45,8 @@ def _load_env() -> None:
 _load_env()
 
 # Lazy imports so _load_env runs before src.config picks up env.
-from src.api_keys.supabase_client import get_supabase_pool  # noqa: E402
 from src.config import get_config  # noqa: E402
+from src.db.connection import get_pool  # noqa: E402
 from src.db.contacts import ContactsDB  # noqa: E402
 from src.gemini.client import GeminiClient  # noqa: E402
 from src.people.email_verifier_api import MyEmailVerifierClient  # noqa: E402
@@ -60,7 +60,7 @@ logger = logging.getLogger("backfill_gemini")
 
 async def main() -> None:
     config = get_config()
-    pool = await get_supabase_pool()
+    pool = await get_pool()
     contacts_db = ContactsDB(pool)
     gemini_client = GeminiClient(config=config)
 

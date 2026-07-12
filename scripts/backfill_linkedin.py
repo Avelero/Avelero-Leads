@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.api_keys.supabase_client import get_supabase_pool  # noqa: E402
 from src.config import get_config  # noqa: E402
 from src.db.companies import CompaniesDB  # noqa: E402
+from src.db.connection import get_pool  # noqa: E402
 from src.people.helpers import extract_domain, split_name  # noqa: E402
 from src.people.pattern_lookup import PatternLookup  # noqa: E402
 
@@ -53,7 +53,7 @@ async def main() -> None:
         print("HUNTER_API_KEY not set; aborting.")
         return
 
-    pool = await get_supabase_pool()
+    pool = await get_pool()
     companies_db = CompaniesDB(pool)
     pattern_lookup = PatternLookup(config, companies_db)
 

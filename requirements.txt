@@ -1,5 +1,4 @@
 google-genai
-notion-client<3.0.0
 aiohttp
 python-dotenv
 asyncpg>=0.29

@@ -10,7 +10,7 @@ field-by-field rules, type-appropriate empty values (``""``, ``[]``,
 ``0``, ``false``), hard "Output ONLY JSON" rules, and good/bad output
 examples. The output schema is invariant across served-model tiers
 (Gemini 3 Pro -> 2.5 Pro -> 2.5 Flash) so the worker's parser stays
-fixed regardless of any downshift inside the key cache.
+fixed regardless of any downshift inside the Gemini client.
 
 The schema preserved here is consumed by ``src/scoring/worker.py`` and
 written to the ``contact_campaigns`` junction table plus the

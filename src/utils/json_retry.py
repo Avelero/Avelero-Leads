@@ -1,6 +1,6 @@
 """Single-retry helper for malformed JSON output from Gemini.
 
-When the key cache downshifts the served model (Gemini 3 Pro ->
+When the Gemini client downshifts the served model (Gemini 3 Pro ->
 2.5 Pro -> 2.5 Flash per F16), the lower tiers occasionally wrap their
 JSON in prose or markdown fences despite the prompt's "JSON only"
 instruction. ``extract_json`` recovers most of those; this module

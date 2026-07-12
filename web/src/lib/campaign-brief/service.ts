@@ -1,7 +1,6 @@
 // Thin HTTP client that proxies to the Python FastAPI service at
 // 127.0.0.1:5001. The Python service routes Gemini calls through the
-// key cache (key rotation, tier descent, circuit breaker) -- the
-// same chokepoint pipeline workers use.
+// same GeminiClient the pipeline workers use.
 //
 // Used by /api/campaign-brief/generate and /regenerate routes only.
 
